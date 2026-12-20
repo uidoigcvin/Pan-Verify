@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Company QR Code Reader</title>
+<style>
+  @import url('https://googleapis.com');
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background-color: #efefef;
+    font-family: 'Roboto', 'Noto Sans Devanagari', sans-serif;
+    display: flex;
+    justify-content: center;
+    min-height: 100dvh;
+  }
+
+  .mobile-container {
+    width: 100%;
+    max-width: 420px;
+    background-color: #ffffff;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  /* 1. ऊपर का सटीक वार्म-ग्रे हेडर बार */
+  .top-bar {
+    background-color: #7b7773;
+    color: #ffffff;
+    text-align: center;
+    padding: 13px 16px;
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+  }
+
+  /* 2. मुख्य कंटेंट एरिया */
+  .main-content {
+    padding: 20px 22px 10px 22px;
+    flex: 1;
+  }
+
+  /* कंपनी का लोगो और नाम */
+  .org-header {
+    text-align: center;
+    margin-bottom: 22px;
+  }
+
+  .org-logo {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    margin-bottom: 8px;
+  }
+
+  .org-title-hi {
+    font-size: 27px;
+    font-weight: 700;
+    color: #0f0f0f;
+    line-height: 1.3;
+    margin-bottom: 6px;
+  }
+
+  .org-title-en {
+    font-size: 25px;
+    font-weight: 700;
+    color: #0f0f0f;
+    line-height: 1.25;
+    margin-bottom: 14px;
+  }
+
+  .org-sub-hi {
+    font-size: 23px;
+    font-weight: 700;
+    color: #0f0f0f;
+    margin-bottom: 4px;
+  }
+
+  .org-sub-en {
+    font-size: 21px;
+    font-weight: 700;
+    color: #0f0f0f;
+  }
+
+  /* बीच में आपकी फोटो और नीचे हस्ताक्षर */
+  .photo-sign-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 20px 0 22px 0;
+  }
+
+  .member-photo {
+    width: 86px;
+    height: 104px;
+    object-fit: cover;
+    border: 1px solid #d4d4d4;
+    border-radius: 3px;
+    background-color: #f4f4f4;
+    margin-bottom: 12px;
+  }
+
+  .signature-img {
+    max-width: 125px;
+    max-height: 46px;
+    object-fit: contain;
+  }
+
+  /* विवरण (Details List) */
+  .details-section {
+    text-align: left;
+  }
+
+  .field-group {
+    margin-bottom: 16px;
+  }
+
+  .field-label {
+    font-size: 15.5px;
+    color: #1f1f1f;
+    font-weight: 400;
+    margin-bottom: 4px;
+  }
+
+  .field-value {
+    font-size: 16px;
+    font-weight: 700;
+    color: #000000;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+
+  /* 3. नीचे का सॉलिड ब्लैक बटन */
+  .footer-action {
+    padding: 14px 20px 24px 20px;
+  }
+
+  .scan-btn {
+    width: 100%;
+    background-color: #000000;
+    color: #ffffff;
+    border: none;
+    padding: 15px;
+    font-size: 14.5px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    text-transform: uppercase;
+  }
+
+  .scan-btn:active {
+    background-color: #2b2b2b;
+  }
+</style>
+</head>
+<body>
+
+<div class="mobile-container">
+  <div>
+    <!-- टॉप वार्म-ग्रे बार -->
+    <div class="top-bar">Company QR Code Reader</div>
+
+    <div class="main-content">
+      <!-- कंपनी का लोगो और हेडर -->
+      <div class="org-header">
+        <!-- अपनी कंपनी के लोगो की फाइल (logo.png) उसी फोल्डर में रखें -->
+        <img src="logo.png" alt="Company Logo" class="org-logo" onerror="this.style.display='none'">
+        <div class="org-title-hi">आपकी कंपनी का नाम</div>
+        <div class="org-title-en">Your Company<br>Name Here</div>
+        <div class="org-sub-hi">कर्मचारी सत्यापन विभाग</div>
+        <div class="org-sub-en">Verification Portal</div>
+      </div>
+
+      <!-- बीच में फोटो और उसके नीचे हस्ताक्षर -->
+      <div class="photo-sign-section">
+        <!-- आपकी फोटो (Photo.jpg) -->
+        <img src="Photo.jpg" alt="Member Photo" class="member-photo">
+        <!-- आपके हस्ताक्षर (sign.png) -->
+        <img src="sign.png" alt="Signature" class="signature-img">
+      </div>
+
+      <!-- सदस्य की मुख्य जानकारी -->
+      <div class="details-section">
+        <div class="field-group">
+          <div class="field-label">कर्मचारी कोड / Employee ID Number</div>
+          <div class="field-value">EGZPG7444F</div>
+        </div>
+
+        <div class="field-group">
+          <div class="field-label">नाम / Name</div>
+          <div class="field-value">GULBAHAR RANA</div>
+        </div>
+
+        <div class="field-group">
+          <div class="field-label">पिता का नाम / Father's Name</div>
+          <div class="field-value">DILSHAD RAO</div>
+        </div>
+
+        <div class="field-group">
+          <div class="field-label">जन्म की तारीख / Date of Birth</div>
+          <div class="field-value">07/08/2008</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- नीचे का ब्लैक बटन -->
+  <div class="footer-action">
+    <button class="scan-btn" onclick="goBack()">SCAN ANOTHER CODE</button>
+  </div>
+</div>
+
+<script>
+  // ब्राउज़र के एड्रेस बार से एक्स्ट्रा QR कोड पैरामीटर हटाकर क्लीन लिंक दिखाने के लिए
+  window.history.replaceState({}, document.title, window.location.pathname);
+
+  // बटन दबाने पर वापस जाने का सिस्टम
+  function goBack() {
+    if (window.history.length > 1) {
+      window.history.back();
+    } else {
+      window.close();
+      setTimeout(function() {
+        window.location.href = "about:blank";
+      }, 200);
+    }
+  }
+</script>
+
+</body>
+</html>
